@@ -38,7 +38,7 @@ export default function About() {
               Flask a uma API em Spring Boot — e uso o GitHub para registrar essa evolução.
             </p>
             <p>
-              Em 2027 começo Sistemas de Informação. Enquanto isso, procuro uma oportunidade de estágio para aprender
+              Em 2027 começo o curso de Sistemas de Informação. Enquanto isso, procuro uma oportunidade para aprender
               com um time de verdade, contribuir com o que já sei e crescer como desenvolvedora.
             </p>
           </div>
