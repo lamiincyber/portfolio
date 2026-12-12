@@ -1,11 +1,21 @@
 import useReveal from '../useReveal'
-export default function Section({ id, eyebrow, title, children, className = '' }) {
+
+// Seção padrão: comentário de código como "eyebrow", título e conteúdo com revelação ao rolar.
+export default function Section({ id, index, eyebrow, title, intro, children, className = '' }) {
   const ref = useReveal()
   return (
-    <section id={id} className={`mx-auto max-w-6xl px-5 py-16 sm:px-6 md:py-24 ${className}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`container-site py-16 md:py-24 ${className}`}>
       <div ref={ref} className="reveal">
-        {eyebrow && <p className="mb-3 font-mono text-sm text-accent">{'// '}{eyebrow}</p>}
-        <h2 className="mb-10 text-3xl font-semibold tracking-tight text-white md:text-4xl">{title}</h2>
+        <header className="mb-10 max-w-2xl md:mb-14">
+          <p className="eyebrow mb-3">
+            {index && <span className="text-zinc-600">{index} </span>}
+            {'// '}{eyebrow}
+          </p>
+          <h2 id={`${id}-title`} className="text-3xl font-semibold tracking-tight text-white md:text-[2.5rem] md:leading-tight">
+            {title}
+          </h2>
+          {intro && <p className="mt-4 text-base leading-relaxed text-zinc-400 md:text-lg">{intro}</p>}
+        </header>
         {children}
       </div>
     </section>
