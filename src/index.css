@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { overflow-x: clip; }
+body { @apply bg-ink text-zinc-300 font-sans antialiased; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60rem 40rem at 85% -10%, rgba(139,124,255,.14), transparent 60%),
+              radial-gradient(40rem 30rem at -10% 40%, rgba(76,201,240,.07), transparent 60%); }
+::selection { background: rgba(139,124,255,.35); }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.card { @apply rounded-2xl border border-line bg-panel/70 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_0_40px_-12px_rgba(139,124,255,.5)]; }
+.btn { @apply inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent; }
+.btn-primary { @apply btn bg-accent text-ink hover:bg-white hover:shadow-[0_0_30px_-5px_rgba(139,124,255,.8)]; }
+.btn-ghost { @apply btn border border-line text-zinc-200 hover:border-accent hover:text-white; }
+@media (prefers-reduced-motion: reduce) { .reveal { transition: none; opacity: 1; transform: none; } html { scroll-behavior: auto; } }
